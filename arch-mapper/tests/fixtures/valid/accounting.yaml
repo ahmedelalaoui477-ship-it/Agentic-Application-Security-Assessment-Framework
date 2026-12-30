@@ -1,0 +1,6 @@
+- surface_id: SRF-001
+  disposition: mapped
+  maps_to: [SNK-01]
+- surface_id: SRF-002
+  disposition: dismissed
+  reason: Test-only surface finding with no reachable sink.

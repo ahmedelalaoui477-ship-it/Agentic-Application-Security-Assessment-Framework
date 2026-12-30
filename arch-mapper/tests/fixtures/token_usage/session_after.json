@@ -1,0 +1,15 @@
+{
+  "data": {
+    "id": "ses_fixture",
+    "cost": 0.312345,
+    "tokens": {
+      "input": 1500,
+      "output": 350,
+      "reasoning": 80,
+      "cache": {
+        "read": 500,
+        "write": 40
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+- surface_id: SRF-001
+  disposition: mapped
+  maps_to: [SNK-02, SNK-01]

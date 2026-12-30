@@ -1,0 +1,58 @@
+- id: SC-01
+  name: Login validation
+  description: Validates the login entry point only.
+  file: auth.py
+  lines:
+  - 4
+  - 5
+  protects:
+  - EP-01
+  basis: observed
+- id: SC-02
+  name: Unknown protection
+  description: Control protects a flow that does not exist.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  protects:
+  - DF-99
+  basis: observed
+- id: SC-03
+  name: Wrong protection type
+  description: Control protects a trust boundary instead of an entry point or flow.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  protects:
+  - TB-01
+  basis: observed
+- id: SC-04
+  name: Missing protection
+  description: Control does not list anything it protects.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  basis: observed
+- id: SC-1
+  name: Bad control identifier
+  description: Identifier has only one digit.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  protects:
+  - EP-01
+  basis: observed
+- id: SC-01
+  name: Duplicate control
+  description: Duplicate security control identifier.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  protects:
+  - EP-01
+  basis: observed

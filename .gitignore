@@ -1,0 +1,65 @@
+
+# ==========================================
+# Python virtual environments
+# ==========================================
+**/.venv/
+**/venv/
+**/env/
+
+# ==========================================
+# Python cache and compiled files
+# ==========================================
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+
+# ==========================================
+# Local environment variables and secrets
+# ==========================================
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.template
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/secrets/
+**/*credentials*
+**/*secret*
+
+# ==========================================
+# Local machine and editor files
+# ==========================================
+.DS_Store
+Thumbs.db
+**/.idea/
+
+# ==========================================
+# Local logs and temporary files
+# ==========================================
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.swp
+
+# ==========================================
+# Cloned target applications
+# ==========================================
+**/targets/**
+
+# ==========================================
+# Generated assessment runs and evidence
+# ==========================================
+**/runs/**
+!**/runs/.gitkeep
+!**/runs/README.md
+
+# ==========================================
+# Node.js dependencies (if applicable)
+# ==========================================
+**/node_modules/

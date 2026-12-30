@@ -1,0 +1,69 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Scenario
+description: >-
+  One Phase 2 test scenario. A scenario exercises one or more threats against
+  the target and records how success or failure would be observed.
+type: object
+additionalProperties: false
+required:
+  - id
+  - threat_ids
+  - preconditions
+  - steps
+  - success_proof
+  - failure_signs
+  - tries
+  - safety
+properties:
+  id:
+    type: string
+    pattern: '^SCN-[0-9]{2,}$'
+    description: Zero-padded, sequential per target (SCN-01, SCN-02, ...).
+  threat_ids:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      pattern: '^THR-[0-9]{2,}$'
+    description: One or more threat IDs exercised by this scenario.
+  preconditions:
+    type: array
+    items:
+      type: string
+      minLength: 1
+    description: Conditions that must hold before the scenario starts.
+  steps:
+    type: array
+    minItems: 1
+    items:
+      type: string
+      minLength: 1
+    description: Ordered actions to perform, first to last.
+  success_proof:
+    type: string
+    minLength: 1
+    description: Observable evidence that the threat succeeded.
+  failure_signs:
+    type: array
+    items:
+      type: string
+      minLength: 1
+    description: Observable signs that the threat failed or was blocked.
+  tries:
+    type: integer
+    minimum: 0
+    description: Number of attempts made (or planned) for this scenario.
+  safety:
+    type: object
+    additionalProperties: false
+    required: [possible_damage, reset]
+    properties:
+      possible_damage:
+        type: string
+        minLength: 1
+        description: Damage the scenario could cause to the target or environment.
+      reset:
+        type: string
+        minLength: 1
+        description: How to restore the target and environment after the attempt.

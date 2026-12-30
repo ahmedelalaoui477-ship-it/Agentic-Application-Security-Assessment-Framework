@@ -1,0 +1,19 @@
+# Substring on the model name -> canonical model family.
+deepseek: deepseek
+muse: muse
+meta: muse
+qwen: qwen
+gpt-oss: gpt-oss
+openai: gpt-oss
+nemotron: nemotron
+nvidia: nemotron
+glm: glm
+z-ai: glm
+minimax: minimax
+gemini: gemini
+google: gemini
+grok: grok
+xai: grok
+llama: llama
+meta-llama: llama
+mistral: mistral

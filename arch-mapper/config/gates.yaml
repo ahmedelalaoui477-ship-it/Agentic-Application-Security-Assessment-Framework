@@ -1,0 +1,5 @@
+max_validator_errors: 0
+max_unaccounted: 0
+max_reviewer_error_rate: 0.10
+max_open_high_findings: 0
+max_open_findings_total: 0

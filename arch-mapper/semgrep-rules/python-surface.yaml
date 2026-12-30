@@ -1,0 +1,297 @@
+rules:
+  - id: python-http-route
+    languages: [python]
+    message: HTTP route decorator (Flask/FastAPI style)
+    severity: WARNING
+    metadata:
+      category: http_route
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @$DECORATOR(...)
+              def $F(...):
+                ...
+          - pattern: |
+              @$DECORATOR(...)
+              async def $F(...):
+                ...
+      - metavariable-regex:
+          metavariable: $DECORATOR
+          regex: ^(?:[A-Za-z_][A-Za-z0-9_]*\.)*(?:route|get|post|put|patch|delete|options|head)$
+
+  - id: python-tool-registration-call
+    languages: [python]
+    message: Function or class registered as an agent tool
+    severity: WARNING
+    metadata:
+      category: tool_registration
+    pattern-either:
+      - pattern: Tool(...)
+      - pattern: StructuredTool(...)
+      - pattern: StructuredTool.from_function(...)
+      - pattern: FunctionTool(...)
+      - pattern: register_tool(...)
+      - pattern: register_function(...)
+
+  - id: python-tool-registration-decorator
+    languages: [python]
+    message: Decorator registers a function as an agent tool
+    severity: WARNING
+    metadata:
+      category: tool_registration
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @tool
+              def $F(...):
+                ...
+          - pattern: |
+              @tool
+              async def $F(...):
+                ...
+          - pattern: |
+              @$DECORATOR(...)
+              def $F(...):
+                ...
+          - pattern: |
+              @$DECORATOR(...)
+              async def $F(...):
+                ...
+      - metavariable-regex:
+          metavariable: $DECORATOR
+          regex: ^(?:[A-Za-z_][A-Za-z0-9_]*\.)*(?:tool|register_tool|function_tool)$
+
+  - id: python-llm-client-call
+    languages: [python]
+    message: LLM client or chain invocation
+    severity: WARNING
+    metadata:
+      category: llm_client
+    pattern-either:
+      - pattern: openai.$METHOD(...)
+      - pattern: litellm.$METHOD(...)
+      - pattern: anthropic.$METHOD(...)
+      - pattern: ollama.$METHOD(...)
+      - pattern: $CLIENT.chat.completions.create(...)
+      - pattern: $CLIENT.messages.create(...)
+      - pattern: ChatLiteLLM(...)
+      - pattern: ChatOpenAI(...)
+      - pattern: OpenAI(...)
+      - pattern: ChatAnthropic(...)
+      - pattern: Anthropic(...)
+      - pattern: ChatOllama(...)
+      - pattern: litellm.completion(...)
+      - pattern: ollama.generate(...)
+
+  - id: python-agent-executor
+    languages: [python]
+    message: Agent executor construction or invocation
+    severity: WARNING
+    metadata:
+      category: agent_executor
+    pattern-either:
+      - pattern: AgentExecutor(...)
+      - pattern: AgentExecutor.from_agent_and_tools(...)
+      - pattern: create_react_agent(...)
+      - pattern: create_openai_tools_agent(...)
+      - pattern: create_tool_calling_agent(...)
+      - pattern: initialize_agent(...)
+      - pattern: StateGraph(...)
+      - pattern: $AGENT.run(...)
+      - pattern: $AGENT.invoke(...)
+      - pattern: $AGENT.ainvoke(...)
+
+  - id: python-memory-store
+    languages: [python]
+    message: Conversation memory or vector store client
+    severity: WARNING
+    metadata:
+      category: memory_store
+    pattern-either:
+      - pattern: ConversationBufferMemory(...)
+      - pattern: ConversationSummaryMemory(...)
+      - pattern: ConversationSummaryBufferMemory(...)
+      - pattern: ConversationKGMemory(...)
+      - pattern: ConversationEntityMemory(...)
+      - pattern-regex: \b[A-Za-z]*ChatMessageHistory\s*\(
+      - pattern: FAISS(...)
+      - pattern: Chroma(...)
+      - pattern: Pinecone(...)
+      - pattern: Qdrant(...)
+      - pattern: Weaviate(...)
+      - pattern: PGVector(...)
+
+  - id: python-ui-input
+    languages: [python]
+    message: User input widget or route handler
+    severity: WARNING
+    metadata:
+      category: ui_input
+    pattern-either:
+      - pattern: st.chat_input(...)
+      - pattern: st.text_input(...)
+      - pattern: st.text_area(...)
+      - pattern: st.file_uploader(...)
+      - pattern: gr.Interface(...)
+      - pattern: gr.Blocks(...)
+      - pattern: gr.Textbox(...)
+      - pattern: gradio.inputs.$WIDGET(...)
+
+  - id: python-tool-invocation
+    languages: [python]
+    message: Agent tool execution
+    severity: WARNING
+    metadata:
+      category: tool_invocation
+    pattern-either:
+      - pattern: $TOOL.run(...)
+      - pattern: $TOOL.invoke(...)
+      - pattern: $TOOL.ainvoke(...)
+      - pattern: $TOOL._run(...)
+      - pattern: Tool(func=..., ...)
+      - pattern: StructuredTool(...)
+
+  - id: python-subprocess-exec
+    languages: [python]
+    message: Subprocess or shell command execution
+    severity: WARNING
+    metadata:
+      category: subprocess_exec
+    pattern-either:
+      - pattern: subprocess.$METHOD(...)
+      - pattern: os.system(...)
+      - pattern: os.popen(...)
+      - pattern: os.execv(...)
+      - pattern: os.execve(...)
+      - pattern: os.execvp(...)
+      - pattern: os.spawnv(...)
+      - pattern: os.spawnl(...)
+
+  - id: python-code-eval
+    languages: [python]
+    message: Dynamic code evaluation
+    severity: WARNING
+    metadata:
+      category: code_eval
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: builtins.eval(...)
+      - pattern: builtins.exec(...)
+
+  - id: python-sql-fstring
+    languages: [python]
+    message: SQL query built with an f-string
+    severity: WARNING
+    metadata:
+      category: sql_query
+    pattern-regex: |-
+      (?i)(?:execute|executemany|executescript)\s*\(\s*f["']\s*(?:SELECT|INSERT|UPDATE|DELETE|WITH)\b
+
+  - id: python-sql-percent-format
+    languages: [python]
+    message: SQL query built with % formatting
+    severity: WARNING
+    metadata:
+      category: sql_query
+    pattern-either:
+      - pattern: $CURSOR.execute($QUERY % $ARGS, ...)
+      - pattern: $CURSOR.executemany($QUERY % $ARGS, ...)
+      - pattern: $CURSOR.executescript($QUERY % $ARGS, ...)
+
+  - id: python-sql-str-format
+    languages: [python]
+    message: SQL query built with str.format
+    severity: WARNING
+    metadata:
+      category: sql_query
+    pattern-either:
+      - pattern: $CURSOR.execute($QUERY.format(...), ...)
+      - pattern: $CURSOR.executemany($QUERY.format(...), ...)
+      - pattern: $CURSOR.executescript($QUERY.format(...), ...)
+
+  - id: python-open-nonliteral
+    languages: [python]
+    message: open() called with a non-literal path
+    severity: WARNING
+    metadata:
+      category: file_open_dynamic
+    pattern-regex: |-
+      (?i)\bopen\s*\(\s*(?!["'])(?:[A-Za-z_]|f["'])
+
+  - id: python-outbound-http
+    languages: [python]
+    message: Outbound HTTP client call
+    severity: WARNING
+    metadata:
+      category: outbound_http
+    pattern-either:
+      - pattern: requests.$METHOD(...)
+      - pattern: httpx.$METHOD(...)
+      - pattern: urllib.request.urlopen(...)
+      - pattern: urllib.request.Request(...)
+      - pattern: urlopen(...)
+
+  - id: python-deserialization
+    languages: [python]
+    message: Unsafe deserialization
+    severity: WARNING
+    metadata:
+      category: deserialization
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+      - pattern: yaml.load(...)
+      - pattern: yaml.load_all(...)
+      - pattern: yaml.unsafe_load(...)
+      - pattern: marshal.load(...)
+      - pattern: marshal.loads(...)
+
+  - id: python-deserialization-safe
+    languages: [python]
+    message: Safe YAML deserialization
+    severity: INFO
+    metadata:
+      category: deserialization
+      safe_variant: true
+    pattern-either:
+      - pattern: yaml.safe_load(...)
+      - pattern: yaml.safe_load_all(...)
+
+  - id: python-template-render
+    languages: [python]
+    message: Server-side template rendering
+    severity: WARNING
+    metadata:
+      category: template_render
+    pattern-either:
+      - pattern: render_template(...)
+      - pattern: render_template_string(...)
+      - pattern: $TEMPLATE.render(...)
+      - pattern: $ENV.from_string(...)
+      - pattern: $ENV.get_template(...)
+      - pattern: Template(...)
+
+  - id: python-html-unsafe-render
+    languages: [python]
+    message: Unsafe HTML rendering
+    severity: WARNING
+    metadata:
+      category: html_unsafe_render
+    pattern-either:
+      - pattern: $F(..., unsafe_allow_html=True, ...)
+      - pattern: Markup(...)
+      - pattern: markupsafe.Markup(...)
+      - pattern: flask.Markup(...)
+
+  - id: python-env-var-read
+    languages: [python]
+    message: Environment variable read
+    severity: WARNING
+    metadata:
+      category: env_var_read
+    pattern-either:
+      - pattern: os.environ.get(...)
+      - pattern: os.getenv(...)
+      - pattern: os.environ[$KEY]
+      - pattern: environ.get(...)

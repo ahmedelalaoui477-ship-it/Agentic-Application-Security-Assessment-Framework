@@ -1,0 +1,7 @@
+- id: SNK-01
+  name: Login state sink
+  description: Login validation writes the authenticated state.
+  file: auth.py
+  lines: [4, 5]
+  component: CMP-02
+  basis: observed

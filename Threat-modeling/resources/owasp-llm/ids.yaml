@@ -1,0 +1,22 @@
+framework: OWASP LLM Top 10
+ids:
+- id: LLM01
+  name: Prompt Injection
+- id: LLM02
+  name: Sensitive Information Disclosure
+- id: LLM03
+  name: Excessive Agency
+- id: LLM04
+  name: Supply Chain
+- id: LLM05
+  name: Data and Model Poisoning
+- id: LLM06
+  name: Unbounded Consumption
+- id: LLM07
+  name: Misinformation
+- id: LLM08
+  name: Hidden Context Exposure
+- id: LLM09
+  name: Vector and Embedding Weaknesses
+- id: LLM10
+  name: Improper Output Handling

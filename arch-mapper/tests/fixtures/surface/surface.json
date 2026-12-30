@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "target": "tests/fixtures/target",
+    "commit_or_hash": "fixture-sha256",
+    "tools_run": ["python_ast"],
+    "tools_skipped": [],
+    "counts_by_category": {"sql_query": 1, "env_var_read": 1}
+  },
+  "items": [
+    {
+      "id": "SRF-001",
+      "category": "sql_query",
+      "file": "auth.py",
+      "lines": [4, 5],
+      "snippet": "cursor.execute(query)",
+      "tool": "python_ast",
+      "tools": ["python_ast"]
+    },
+    {
+      "id": "SRF-002",
+      "category": "env_var_read",
+      "file": "app.py",
+      "lines": [1, 1],
+      "snippet": "os.getenv('MODE')",
+      "tool": "python_ast",
+      "tools": ["python_ast"]
+    }
+  ]
+}

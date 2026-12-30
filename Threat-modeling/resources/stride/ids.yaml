@@ -1,0 +1,14 @@
+framework: STRIDE
+ids:
+- id: spoofing
+  name: Spoofing
+- id: tampering
+  name: Tampering
+- id: repudiation
+  name: Repudiation
+- id: information_disclosure
+  name: Information Disclosure
+- id: denial_of_service
+  name: Denial of Service
+- id: elevation_of_privilege
+  name: Elevation of Privilege

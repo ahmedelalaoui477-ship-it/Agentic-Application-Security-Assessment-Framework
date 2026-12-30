@@ -1,0 +1,45 @@
+- id: TB-01
+  name: Application boundary
+  description: Boundary around the application and auth helpers.
+  file: app.py
+  lines:
+  - 1
+  - 13
+  separates:
+  - CMP-01
+  - CMP-02
+  basis: observed
+- id: TB-02
+  name: Unknown component boundary
+  description: Boundary references a component that does not exist.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  separates:
+  - CMP-77
+  basis: observed
+- id: TB-03
+  name: Missing file boundary
+  description: Boundary points at a missing target file.
+  file: missing.py
+  lines:
+  - 1
+  - 2
+  basis: observed
+- id: TB-01
+  name: Duplicate boundary
+  description: Duplicate trust boundary identifier.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  basis: observed
+- id: TB-1
+  name: Bad boundary identifier
+  description: Identifier has only one digit.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  basis: observed

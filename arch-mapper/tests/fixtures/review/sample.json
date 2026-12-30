@@ -1,0 +1,26 @@
+{
+  "seed": 1,
+  "architecture": "tests/fixtures/valid",
+  "sampled_count": 3,
+  "sampled_ids": ["CMP-01", "SRF-002", "SNK-01"],
+  "items": [
+    {
+      "id": "CMP-01",
+      "source": "components.yaml",
+      "kind": "item",
+      "reasons": ["random"]
+    },
+    {
+      "id": "SRF-002",
+      "source": "accounting.yaml",
+      "kind": "accounting",
+      "reasons": ["dismissed"]
+    },
+    {
+      "id": "SNK-01",
+      "source": "sinks.yaml",
+      "kind": "item",
+      "reasons": ["sink"]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+- id: CMP-01
+  name: Application
+  description: Command-line application entry flow.
+  file: app.py
+  lines:
+  - 1
+  - 13
+  basis: observed
+  type: internal
+- id: CMP-02
+  name: Authentication
+  description: Authentication helper module.
+  file: auth.py
+  lines:
+  - 1
+  - 5
+  basis: observed
+  type: internal
+- id: CMP-03
+  name: Orphan
+  description: Component with no entry point or data flow.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  basis: observed
+  type: internal
+- id: CMP-3
+  name: Bad identifier
+  description: Identifier has only one digit.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  basis: observed
+  type: internal
+- id: CMP-02
+  name: Duplicate authentication
+  description: Duplicate component identifier.
+  file: auth.py
+  lines:
+  - 1
+  - 2
+  basis: observed
+  type: internal

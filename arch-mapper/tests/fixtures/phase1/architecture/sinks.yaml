@@ -1,0 +1,17 @@
+- id: SNK-01
+  name: Login state sink
+  description: Login validation writes the authenticated state.
+  file: auth.py
+  lines: [4, 5]
+  also:
+    file: app.py
+    lines: [12, 13]
+  component: CMP-02
+  basis: observed
+- id: SNK-02
+  name: CLI entry sink
+  description: The module main guard dispatches the command-line entry flow.
+  file: app.py
+  lines: [12, 13]
+  component: CMP-01
+  basis: observed

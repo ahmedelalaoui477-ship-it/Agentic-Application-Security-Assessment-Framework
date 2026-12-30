@@ -1,0 +1,20 @@
+- id: DF-01
+  name: Credential flow
+  description: Credentials move from the application to authentication.
+  file: app.py
+  lines: [8, 9]
+  from: CMP-01
+  to: CMP-02
+  data: credentials
+  crosses: [TB-01]
+  basis: observed
+- id: DF-02
+  name: Prompt egress
+  description: The application sends the prompt to the external model provider.
+  file: app.py
+  lines: [5, 6]
+  from: CMP-01
+  to: CMP-03
+  data: prompt text
+  crosses: []
+  basis: inferred

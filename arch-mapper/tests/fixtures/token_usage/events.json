@@ -1,0 +1,46 @@
+[
+  {
+    "type": "session.usage.updated",
+    "data": {
+      "sessionID": "ses_plugin_fixture",
+      "cost": 0.1,
+      "tokens": {
+        "input": 100,
+        "output": 20,
+        "reasoning": 5,
+        "cache": {
+          "read": 30,
+          "write": 2
+        }
+      }
+    }
+  },
+  {
+    "type": "session.usage.updated",
+    "data": {
+      "sessionID": "ses_plugin_fixture",
+      "cost": 0.2,
+      "tokens": {
+        "input": 200,
+        "output": 40,
+        "reasoning": 10,
+        "cache": {
+          "read": 60,
+          "write": 4
+        }
+      }
+    }
+  },
+  {
+    "type": "session.execution.succeeded",
+    "data": {
+      "sessionID": "ses_plugin_fixture"
+    }
+  },
+  {
+    "type": "session.idle",
+    "data": {
+      "sessionID": "ses_plugin_fixture"
+    }
+  }
+]

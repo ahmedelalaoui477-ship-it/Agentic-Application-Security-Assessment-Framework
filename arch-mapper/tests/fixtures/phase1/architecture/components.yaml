@@ -1,0 +1,19 @@
+- id: CMP-01
+  name: Application
+  description: Command-line application entry flow.
+  type: internal
+  file: app.py
+  lines: [1, 13]
+  basis: observed
+- id: CMP-02
+  name: Authentication
+  description: Authentication helper module.
+  type: internal
+  file: auth.py
+  lines: [1, 5]
+  basis: observed
+- id: CMP-03
+  name: External Model Provider
+  description: Third-party model endpoint reached by the application.
+  type: external_service
+  basis: inferred

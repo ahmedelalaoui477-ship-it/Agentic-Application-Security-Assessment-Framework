@@ -1,0 +1,7 @@
+- id: EP-01
+  name: Login call
+  description: The application invokes login with credentials.
+  file: auth.py
+  lines: [4, 4]
+  component: CMP-02
+  basis: observed

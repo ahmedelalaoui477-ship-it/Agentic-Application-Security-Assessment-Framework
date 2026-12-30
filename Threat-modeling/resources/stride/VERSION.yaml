@@ -1,0 +1,8 @@
+framework: STRIDE
+source_url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+version: Microsoft Learn live documentation (Last-Modified 2026-08-23)
+download_date: '2026-12-30'
+files:
+- path: threat-modeling-tool-threats.html
+  size_bytes: 50297
+  sha256: e7fc7b7bbcdc77a3b6bb93a31c696490011e2bc9db2c6d6a72b15b1b9fec96f2

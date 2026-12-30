@@ -1,0 +1,10 @@
+framework: OWASP Top 10 for Agentic Applications
+source_url: https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf
+source_page: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+version: '2026'
+file_revision: 12.6-1-1
+download_date: '2026-12-30'
+files:
+- path: OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf
+  size_bytes: 1274186
+  sha256: a2db94cd00b08e0b3a5e5b619afe024bdbcd74503111085705e4f3dd886fcb5c

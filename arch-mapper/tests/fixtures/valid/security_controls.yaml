@@ -1,0 +1,7 @@
+- id: SC-01
+  name: Login validation
+  description: Login validates that both fields are present.
+  file: auth.py
+  lines: [5, 5]
+  protects: [EP-01, DF-01]
+  basis: observed

@@ -1,0 +1,7 @@
+- id: TB-01
+  name: Application boundary
+  description: Boundary around the small application and auth helpers.
+  file: app.py
+  lines: [1, 12]
+  separates: [CMP-01, CMP-02]
+  basis: observed

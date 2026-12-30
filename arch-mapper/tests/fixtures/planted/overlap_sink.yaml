@@ -1,0 +1,8 @@
+- id: SNK-99
+  name: Export route sink
+  description: >-
+    Covers the planted api.py export route.
+  file: api.py
+  lines: [6, 9]
+  component: CMP-02
+  basis: observed

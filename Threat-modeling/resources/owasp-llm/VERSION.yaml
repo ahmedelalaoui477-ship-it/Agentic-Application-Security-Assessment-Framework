@@ -1,0 +1,115 @@
+framework: OWASP LLM Top 10
+source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/9253e38ade58e959b531c0c5c9a4842272c9cd0e/2026/final
+version: 2026/final
+commit: 9253e38ade58e959b531c0c5c9a4842272c9cd0e
+commit_date: '2026-08-26'
+download_date: '2026-12-30'
+files:
+- path: Appendix_A_Related_Framework_Mappings.md
+  size_bytes: 74693
+  sha256: 291bb2f9cd79976ed236265d20816f0cbd395690602dc6c0a67cf4e8c29bd9b7
+- path: Appendix_B_LLM_Application_Architecture_and_Threat_Modeling.md
+  size_bytes: 424
+  sha256: c54695cfe6532fbe76ed322202806d8c9796cf22b41fcc11de1661984ea656b7
+- path: LLM00_Preface.md
+  size_bytes: 6397
+  sha256: e563f38b1bb6c6b7054ee70eb9a1b92293b6c2007c9ec6a97a7602a97c10c649
+- path: LLM01_PromptInjection.md
+  size_bytes: 19879
+  sha256: ff036047755c505e6d7837a0114f6056f8f751a3628061b6711b6eac19e1f8b0
+- path: LLM02_SensitiveInformationDisclosure.md
+  size_bytes: 12182
+  sha256: 009153f4880fdabd79585cf1b74e60e2dfe79668c5581853890aa2bec36ab05e
+- path: LLM03_ExcessiveAgency.md
+  size_bytes: 9410
+  sha256: e961d0d9fe8382be4086aaddd65c1fad0d5d53220174493fe8c287f864c0529e
+- path: LLM04_SupplyChain.md
+  size_bytes: 12752
+  sha256: b5cb83fe937ecf38b8017918ac90b378da6d9c8ec9e2b485f422c08e4d66ac9e
+- path: LLM05_DataModelPoisoning.md
+  size_bytes: 10178
+  sha256: 28ba5d86c102c82916066aae4bde2c10605cdb98cca51f572093ba002d2a198d
+- path: LLM06_UnboundedConsumption.md
+  size_bytes: 10003
+  sha256: e121147737d4750f89466fe191b5581fe71a822d8e1cfb621ea91d0d6a1dc6d5
+- path: LLM07_Misinformation.md
+  size_bytes: 5109
+  sha256: 5686479c061cd2057b9905775ce70fc92b1b26e9daf296928521d56837ad4732
+- path: LLM08_HiddenContextExposure.md
+  size_bytes: 8667
+  sha256: e00d214f81757f626510df57e92116bec026b6c31ef7c3fb2bb52b71318c5ffe
+- path: LLM09_VectorAndEmbeddingWeaknesses.md
+  size_bytes: 12339
+  sha256: e1a3aff504a708d46c5dbf1c4bbc9ae05f3206cc6ea8e6e9d544b3f0d0ff7c23
+- path: LLM10_ImproperOutputHandling.md
+  size_bytes: 6705
+  sha256: d61a5ca0eddb38cdd0f485d642ed263c259638e2f1cf82eb1563c064491d67f0
+- path: LLMZZ_Appendix_AISVS_Mapping.md
+  size_bytes: 4511
+  sha256: 73ca5470c4e949be3f8f3887764b20ff0073668d6d78fba2bdfab55e61bf058e
+- path: mappings/asi-2026.json
+  size_bytes: 3077
+  sha256: 35babf213f84976a2e66ccc65fd3900c84c7106aed818309822e37914475b83e
+- path: mappings/csa-aicm-v1.1.json
+  size_bytes: 2632
+  sha256: 6b66d41bb9a68c36dd9f258cb97ee69fd24b0a8be10396cfdd59bd64c82a6878
+- path: mappings/cwe-4.20.json
+  size_bytes: 6213
+  sha256: 7995ee1503f516e797a71e08bcff6040548aae37c304931117d4a3a05bfa602a
+- path: mappings/dsgai-v1.0.json
+  size_bytes: 4306
+  sha256: 289bdf1abea2949f0430c07108231cf818ee6beb2ca9b92ee78e69e89907a571
+- path: mappings/mitre-atlas-2026.06.json
+  size_bytes: 2501
+  sha256: 8d0c99af8bac93cf35dd885ce07634b551a2387ca57521d59fb7661dfe342eb9
+- path: mappings/mitre-attack-v19.1.json
+  size_bytes: 2239
+  sha256: 776dc0f31d94ca4703ad4797400cda05675a20506707db3ca2aa3004edbc4d79
+- path: mappings/nist-ai-600-1.json
+  size_bytes: 2824
+  sha256: bb6fb01faea3a118fdf920ba6c43bb122070b3e669940c6421c0425b943fe32d
+- path: mappings/nist-ai-rmf-1.0.json
+  size_bytes: 4058
+  sha256: f0c8c0d75337e305b9220e10dd23b6daa69d0bbb0b20cd85445c34516330a726
+- path: mappings/owasp-aivss-v0.8.json
+  size_bytes: 2252
+  sha256: f66dd67ef7e0022df60df5c8afe185f2b0d0ebeec0c6f1c5531d290b5000ca7b
+- path: references.md
+  size_bytes: 34564
+  sha256: 964e839ee8309cba203a4c22b950ab0fcc5f2e3125d9ae2a5e5983b225bec6d0
+- path: report/images/LLM Supply Chain Threat Model.png
+  size_bytes: 195037
+  sha256: d14149109730e429442361478c88e8f06c1e28ba37fddc126b1a1e4169181fd7
+- path: report/images/OWASP GenAI Top 10 2026.dc.html
+  size_bytes: 7404
+  sha256: da7dcf4dbd6773d07c40712dafb271c8610453dfe8fe2d2ca03bd1796d3967c6
+- path: report/images/OWASP GenAI Top 10 2026.png
+  size_bytes: 278448
+  sha256: 0ce3cc77a1f22850e1e6df89e1ab668ae0ceab76b9e15abbbbe963abc9e8377d
+- path: report/images/OWASP GenAI Top 10 2026.svg
+  size_bytes: 6423
+  sha256: 11af66aa5d7d38c2022cd05c5d05c19a858522e83b755d42dbb99e13942757c4
+- path: report/images/OWASP LLM Threat Model 2026.dc.html
+  size_bytes: 32081
+  sha256: 8ffb3ad6d0c5ef280fdfec88cb65e97d57a9e69242a3fa98d9cad990a12e2af8
+- path: report/images/OWASP LLM Threat Model 2026.png
+  size_bytes: 1421618
+  sha256: a0fe5f579f994f93d86496fd37ce97ae19e0760d894c134b65fd38f081440126
+- path: report/images/OWASP LLM Threat Model 2026.svg
+  size_bytes: 29637
+  sha256: 76a177fa4f0b02f50936ecb10bd4d57a14f0c2b7dce156fb86ac4a5bb5d7cb41
+- path: report/images/OWASP LLM Top10 2025-2026 Bump Chart.dc.html
+  size_bytes: 12387
+  sha256: ae0ada91717c0d3ad186f788e27ce35bff74c96d7900ca172358a238bc75d0f7
+- path: report/images/OWASP LLM Top10 2025-2026 Bump Chart.png
+  size_bytes: 669747
+  sha256: 06ae75172c57a76e53760e97cf76016fc4b8801e25d480b23a356dcadf1655e6
+- path: report/images/OWASP LLM Top10 2025-2026 Bump Chart.svg
+  size_bytes: 10593
+  sha256: d9e2773f8ffeca83c4dbb2bc18a0f4b775429c6ff619a149347e9d974930ce3f
+- path: report/images/support.js
+  size_bytes: 61032
+  sha256: c2dad9138a0ba660b488702a7414e6116ec6e00a88d6ee6ae37728803c202c2b
+- path: report/images/uploads/OWASP Top 10 for LLM Applications and Generative AI 2025 v0.1 - LLM Application Architecture and Threat Modeling.png
+  size_bytes: 4809578
+  sha256: 1edd8875f4fe7469a06c49d7d9ff0dcf9474804bf83b7031b1a6c466754d46eb

@@ -1,0 +1,91 @@
+- id: DF-01
+  name: Credential flow
+  description: Credentials cross the application boundary without a control.
+  file: app.py
+  lines:
+  - 8
+  - 9
+  from: CMP-01
+  to: CMP-02
+  data: credentials
+  crosses:
+  - TB-01
+  basis: observed
+- id: DF-02
+  name: Unknown source
+  description: Flow starts at a component that does not exist.
+  file: app.py
+  lines:
+  - 8
+  - 9
+  from: CMP-42
+  to: CMP-02
+  data: token
+  basis: observed
+- id: DF-03
+  name: Wrong target type
+  description: Flow ends at a trust boundary instead of a component.
+  file: app.py
+  lines:
+  - 8
+  - 9
+  from: CMP-01
+  to: TB-01
+  data: payload
+  basis: observed
+- id: DF-04
+  name: Missing data
+  description: Flow does not describe its data.
+  file: app.py
+  lines:
+  - 8
+  - 9
+  from: CMP-01
+  to: CMP-02
+  basis: observed
+- id: DF-05
+  name: Bad data type
+  description: Flow data is not a string.
+  file: app.py
+  lines:
+  - 8
+  - 9
+  from: CMP-01
+  to: CMP-02
+  data: 123
+  basis: observed
+- id: DF-06
+  name: Unknown boundary
+  description: Flow crosses a boundary that does not exist.
+  file: app.py
+  lines:
+  - 8
+  - 9
+  from: CMP-01
+  to: CMP-02
+  data: audit
+  crosses:
+  - TB-99
+  basis: observed
+- id: DF-1
+  name: Bad flow identifier
+  description: Identifier has only one digit.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  from: CMP-01
+  to: CMP-02
+  data: ping
+  basis: observed
+- id: DF-01
+  name: Duplicate flow
+  description: Duplicate flow identifier.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  from: CMP-01
+  to: CMP-02
+  data: pong
+  basis: observed

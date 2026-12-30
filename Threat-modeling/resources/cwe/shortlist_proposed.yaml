@@ -1,0 +1,141 @@
+framework: CWE
+version: '5.1'
+status: proposed
+source: resources/cwe/original/cwec_latest.xml.zip
+groups:
+- topic: Injection and unsafe processing
+  weaknesses:
+  - id: CWE-79
+    name: Improper Neutralization of Input During Web Page Generation
+    reason: XSS via unescaped templates or user HTML in Python web views.
+  - id: CWE-89
+    name: Improper Neutralization of Special Elements used in an SQL Command
+    reason: SQL injection from string-built SQL or unsafe ORM/DB-API queries.
+  - id: CWE-78
+    name: Improper Neutralization of Special Elements used in an OS Command
+    reason: Shell/process injection through subprocess, os.system, or agent tool commands.
+  - id: CWE-94
+    name: Improper Control of Generation of Code
+    reason: Unsafe code generation or execution, including app-run model-generated code.
+  - id: CWE-95
+    name: Improper Neutralization of Directives in Dynamically Evaluated Code
+    reason: eval/exec of user- or model-controlled strings in Python.
+  - id: CWE-1336
+    name: Improper Neutralization of Special Elements Used in a Template Engine
+    reason: Jinja2/other template injection (SSTI) from user or model output.
+  - id: CWE-1333
+    name: Inefficient Regular Expression Complexity
+    reason: ReDoS in validation, parsing, logging, or LLM guardrail regexes.
+  - id: CWE-611
+    name: Improper Restriction of XML External Entity Reference
+    reason: XXE in XML/SAML/Office uploads parsed with Python XML libraries.
+  - id: CWE-502
+    name: Deserialization of Untrusted Data
+    reason: Unsafe pickle, YAML, or other deserialization of requests, files, or agent state.
+  - id: CWE-113
+    name: Improper Neutralization of CRLF Sequences in HTTP Headers
+    reason: HTTP response splitting or header injection via user- or model-controlled headers.
+- topic: Web request, file, and redirect handling
+  weaknesses:
+  - id: CWE-918
+    name: Server-Side Request Forgery
+    reason: SSRF from user URLs, webhooks, or agent tool fetches to internal services.
+  - id: CWE-22
+    name: Improper Limitation of a Pathname to a Restricted Directory
+    reason: Path traversal in file reads, uploads, downloads, or agent file tools.
+  - id: CWE-434
+    name: Unrestricted Upload of File with Dangerous Type
+    reason: Unrestricted upload of executable or dangerous files by web/agent users.
+  - id: CWE-601
+    name: URL Redirection to Untrusted Site
+    reason: Open redirect after login, OAuth, or link handling.
+- topic: Authentication, session, and access control
+  weaknesses:
+  - id: CWE-287
+    name: Improper Authentication
+    reason: Weak or missing authentication in web APIs, admin routes, and agent endpoints.
+  - id: CWE-306
+    name: Missing Authentication for Critical Functionality
+    reason: Critical endpoints or agent actions exposed without authentication.
+  - id: CWE-798
+    name: Use of Hard-coded Credentials
+    reason: Embedded passwords, API keys, or tokens in Python code or configuration.
+  - id: CWE-352
+    name: Cross-Site Request Forgery
+    reason: State-changing browser requests without CSRF protection.
+  - id: CWE-384
+    name: Session Fixation
+    reason: Session IDs not rotated after login or privilege change.
+  - id: CWE-1004
+    name: Sensitive Cookie Without 'HttpOnly' Flag
+    reason: Session cookies readable by XSS in browser-based apps.
+  - id: CWE-1275
+    name: Sensitive Cookie with Improper SameSite Attribute
+    reason: Cross-site cookie leakage in session and OAuth flows.
+  - id: CWE-862
+    name: Missing Authorization
+    reason: Authenticated users reach actions or resources without permission checks.
+  - id: CWE-863
+    name: Incorrect Authorization
+    reason: Broken role, tenant, or ownership checks in APIs and agent tools.
+  - id: CWE-639
+    name: Authorization Bypass Through User-Controlled Key
+    reason: IDOR/BOLA through user-controlled object IDs or agent-supplied record IDs.
+  - id: CWE-915
+    name: Improperly Controlled Modification of Dynamically-Determined Object Attributes
+    reason: Mass assignment through request JSON or agent-provided attributes.
+  - id: CWE-916
+    name: Use of Password Hash With Insufficient Computational Effort
+    reason: Fast password hashes that enable offline password cracking.
+- topic: Cryptography, secrets, and data exposure
+  weaknesses:
+  - id: CWE-319
+    name: Cleartext Transmission of Sensitive Information
+    reason: Credentials, tokens, or prompts sent over plain HTTP or unencrypted links.
+  - id: CWE-295
+    name: Improper Certificate Validation
+    reason: Disabled or weak TLS verification for outbound API and LLM calls.
+  - id: CWE-327
+    name: Use of a Broken or Risky Cryptographic Algorithm
+    reason: Weak ciphers, modes, or bespoke cryptography in Python code.
+  - id: CWE-328
+    name: Use of Weak Hash
+    reason: Weak hashes used for integrity, signatures, or security decisions.
+  - id: CWE-330
+    name: Use of Insufficiently Random Values
+    reason: Predictable tokens, reset codes, session IDs, or agent nonces.
+  - id: CWE-347
+    name: Improper Verification of Cryptographic Signature
+    reason: Missing or incorrect JWT, webhook, or signed-message verification.
+  - id: CWE-209
+    name: Generation of Error Message Containing Sensitive Information
+    reason: Stack traces or validation errors exposing secrets and internals.
+  - id: CWE-532
+    name: Insertion of Sensitive Information into Log File
+    reason: Secrets, prompts, or PII written to application logs.
+- topic: LLM, agent, and supply-chain risks
+  weaknesses:
+  - id: CWE-1427
+    name: Improper Neutralization of Input Used for LLM Prompting
+    reason: Prompt injection where untrusted content alters system instructions or agent goals.
+  - id: CWE-1426
+    name: Improper Validation of Generative AI Output
+    reason: Model output passed to tools, templates, or code without validation.
+  - id: CWE-1434
+    name: Insecure Setting of Generative AI/ML Model Inference Parameters
+    reason: Unsafe model inference settings that increase erroneous or risky outputs.
+  - id: CWE-201
+    name: Insertion of Sensitive Information Into Sent Data
+    reason: Secrets or personal data included in prompts sent to external models or tools.
+  - id: CWE-400
+    name: Uncontrolled Resource Consumption
+    reason: Unbounded loops, requests, or model/tool calls exhausting resources.
+  - id: CWE-770
+    name: Allocation of Resources Without Limits or Throttling
+    reason: No limits on tokens, tool calls, uploads, or per-user resource usage.
+  - id: CWE-829
+    name: Inclusion of Functionality from Untrusted Control Sphere
+    reason: Untrusted tools, plugins, MCP servers, or libraries imported into the app.
+  - id: CWE-1395
+    name: Dependency on Vulnerable Third-Party Component
+    reason: Vulnerable Python packages, LLM SDKs, or agent frameworks.

@@ -1,0 +1,10 @@
+framework: CWE
+source_url: https://cwe.mitre.org/data/xml/cwec_latest.xml.zip
+version: '5.1'
+release_date: '2026-12-16'
+archive_contains: cwec_v5.1.xml
+download_date: '2026-12-30'
+files:
+- path: cwec_latest.xml.zip
+  size_bytes: 2135873
+  sha256: e04ddb2205652ad60d85116333e20b88f136229b9207b34b6b43dcff15257a56

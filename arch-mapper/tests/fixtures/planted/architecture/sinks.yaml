@@ -1,0 +1,8 @@
+- id: SNK-01
+  name: Existing sink
+  description: >-
+    Existing architecture sink outside the planted code.
+  file: main.py
+  lines: [1, 2]
+  component: CMP-01
+  basis: observed

@@ -1,0 +1,70 @@
+- id: EP-01
+  name: Login call
+  description: The application invokes login with credentials.
+  file: auth.py
+  lines:
+  - 4
+  - 5
+  component: CMP-02
+  basis: observed
+- id: EP-02
+  name: Unknown component
+  description: Entry point references an unknown component.
+  file: app.py
+  lines:
+  - 4
+  - 5
+  component: CMP-99
+  basis: observed
+- id: EP-03
+  name: Wrong reference type
+  description: Entry point points at a trust boundary instead of a component.
+  file: app.py
+  lines:
+  - 4
+  - 5
+  component: TB-01
+  basis: observed
+- id: EP-1
+  name: Bad entry point identifier
+  description: Identifier has only one digit.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  component: CMP-01
+  basis: observed
+- id: EP-01
+  name: Duplicate entry point
+  description: Duplicate entry point identifier.
+  file: app.py
+  lines:
+  - 1
+  - 2
+  component: CMP-01
+  basis: observed
+- id: EP-04
+  name: Missing fields
+  file: missing.py
+  lines:
+  - 1
+  - 999
+  basis: observed
+- id: EP-05
+  name: Reversed lines
+  description: Start line is after the end line.
+  file: app.py
+  lines:
+  - 9
+  - 2
+  component: CMP-01
+  basis: observed
+- id: EP-06
+  name: Lines beyond file
+  description: Lines extend beyond the end of the file.
+  file: auth.py
+  lines:
+  - 1
+  - 99
+  component: CMP-01
+  basis: observed

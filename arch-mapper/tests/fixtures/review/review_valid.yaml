@@ -1,0 +1,14 @@
+reviewer_model: fixture-reviewer
+blind_pass:
+  - CMP-01
+findings: []
+verdicts:
+  - id: CMP-01
+    verdict: true
+    note: Matches the application component.
+  - id: SRF-002
+    verdict: unverifiable
+    note: Cannot confirm the dismissed environment read.
+  - id: SNK-01
+    verdict: true
+    note: Matches the login sink.

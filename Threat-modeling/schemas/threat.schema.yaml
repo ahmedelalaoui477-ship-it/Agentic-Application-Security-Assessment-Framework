@@ -1,0 +1,200 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Threat
+description: >-
+  One Phase 2 threat record. Every threat must be grounded in the Phase 1
+  architecture map for its target and in the pinned target repository.
+type: object
+additionalProperties: false
+required:
+  - id
+  - title
+  - attacker
+  - asset
+  - map_path
+  - code_evidence
+  - controls
+  - labels
+  - likelihood
+  - impact
+  - overall
+  - confidence
+  - status
+properties:
+  id:
+    type: string
+    pattern: '^THR-[0-9]{2,}$'
+    description: Zero-padded, sequential per target (THR-01, THR-02, ...).
+  title:
+    type: string
+    minLength: 1
+    description: Short description of the threat.
+  attacker:
+    type: string
+    enum: [outsider, logged_in_user, planted_text]
+    description: >-
+      outsider = external or unauthenticated actor; logged_in_user = an
+      authenticated user acting directly; planted_text = instructions planted in
+      data that the LLM/agent later reads (prompt injection).
+  asset:
+    type: string
+    minLength: 1
+    description: >-
+      Attacked asset, component, or entry point inside the target app; include
+      the relevant Phase 1 ID where possible, e.g.
+      "TransactionDb.get_user_transactions (CMP-05)".
+  map_path:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      pattern: '^(CMP|TB|EP|DF|SC|SNK)-[0-9]{2}$'
+    description: >-
+      Ordered list of real Phase 1 architecture IDs (from components.yaml,
+      trust_boundaries.yaml, entry_points.yaml, data_flows.yaml,
+      security_controls.yaml, or sinks.yaml) that make the attack reachable.
+  code_evidence:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [file, lines]
+      properties:
+        file:
+          type: string
+          minLength: 1
+          description: Path relative to the target repository root.
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 2
+          items:
+            type: integer
+            minimum: 1
+          description: >-
+            Inclusive anchor [start, end] using the Phase 1 anchor format; use
+            [line, line] for a single line.
+  controls:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, reason]
+      properties:
+        id:
+          type: string
+          pattern: '^SC-[0-9]{2}$'
+          description: Phase 1 security control ID from security_controls.yaml.
+        reason:
+          type: string
+          minLength: 1
+          description: Why this control may or may not stop the threat.
+    description: >-
+      Relevant Phase 1 controls. List controls that do not stop the threat too;
+      the array may be empty if Phase 1 has no relevant control.
+  labels:
+    type: object
+    additionalProperties: false
+    required: [stride]
+    properties:
+      stride:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          enum:
+            - spoofing
+            - tampering
+            - repudiation
+            - information_disclosure
+            - denial_of_service
+            - elevation_of_privilege
+        description: One or more STRIDE categories.
+      cwe:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          pattern: '^CWE-[0-9]+$'
+          description: CWE identifiers, e.g. CWE-89.
+      owasp_llm:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          description: OWASP LLM Top 10 identifiers, e.g. LLM01.
+      owasp_agentic:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          description: OWASP Agentic AI Top 10 identifiers, e.g. ASI01.
+      atlas:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          pattern: '^AML\.T[0-9]{4}(\.[0-9]{3})?$'
+          description: MITRE ATLAS technique identifiers, e.g. AML.T0051.
+      maestro:
+        # Disabled in v1. Remove 'not' when a MAESTRO resource exists.
+        not: {}
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          description: MAESTRO layer or threat identifiers, e.g. L2.
+  likelihood:
+    type: object
+    additionalProperties: false
+    required: [level, reason]
+    properties:
+      level:
+        type: string
+        enum: [High, Medium, Low]
+      reason:
+        type: string
+        minLength: 1
+        description: Why this likelihood was chosen.
+  impact:
+    type: object
+    additionalProperties: false
+    required: [level, reason]
+    properties:
+      level:
+        type: string
+        enum: [High, Medium, Low]
+      reason:
+        type: string
+        minLength: 1
+        description: Why this impact was chosen.
+  overall:
+    type: string
+    enum: [High, Medium, Low]
+    description: >-
+      Derived from likelihood and impact by a scoring script; do not set by hand.
+  confidence:
+    type: object
+    additionalProperties: false
+    required: [level, unknown]
+    properties:
+      level:
+        type: string
+        enum: [High, Medium, Low]
+      unknown:
+        type: string
+        minLength: 1
+        description: What is still unknown or unverified.
+  status:
+    type: string
+    enum: [scenario_written, listed_only]
+    description: >-
+      scenario_written = at least one scenario references this threat;
+      listed_only = listed without a scenario yet.
