@@ -1,0 +1,1 @@
+../../../skills/stride/SKILL.md

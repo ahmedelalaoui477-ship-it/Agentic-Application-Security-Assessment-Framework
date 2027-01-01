@@ -1,0 +1,1 @@
+../../../skills/ground-rules/SKILL.md

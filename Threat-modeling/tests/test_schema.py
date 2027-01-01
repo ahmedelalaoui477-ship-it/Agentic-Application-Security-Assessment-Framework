@@ -29,6 +29,61 @@ def valid_threat() -> dict:
     }
 
 
+def test_overall_is_optional_and_not_required() -> None:
+    schema = yaml.safe_load(SCHEMA_PATH.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    threat = valid_threat()
+    threat.pop("overall")
+    assert list(validator.iter_errors(threat)) == []
+
+
+def test_overall_must_be_a_valid_level_when_present() -> None:
+    schema = yaml.safe_load(SCHEMA_PATH.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    threat = valid_threat()
+    threat["overall"] = "Critical"
+    errors = list(validator.iter_errors(threat))
+    assert errors
+    assert any("overall" in error.path for error in errors)
+
+
+def test_also_involves_accepts_valid_eps_and_snks() -> None:
+    schema = yaml.safe_load(SCHEMA_PATH.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    threat = valid_threat()
+    threat["also_involves"] = [
+        {
+            "id": "EP-01",
+            "reason": "Entry point also reaches the asset.",
+            "code_evidence": [{"file": "app.py", "lines": [1, 1]}],
+        },
+        {
+            "id": "SNK-01",
+            "reason": "Sink returns the asset.",
+            "code_evidence": [{"file": "app.py", "lines": [2, 2]}],
+        },
+    ]
+    assert list(validator.iter_errors(threat)) == []
+
+
+def test_also_involves_rejects_non_epsnk_ids() -> None:
+    schema = yaml.safe_load(SCHEMA_PATH.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    threat = valid_threat()
+    threat["also_involves"] = [
+        {
+            "id": "CMP-01",
+            "reason": "A component is not an EP or SNK.",
+            "code_evidence": [{"file": "app.py", "lines": [1, 1]}],
+        }
+    ]
+    errors = list(validator.iter_errors(threat))
+    assert errors
+    assert any("also_involves" in str(error.path) for error in errors)
+
+
+
+
 def test_maestro_label_is_disabled_with_documented_comment() -> None:
     raw = SCHEMA_PATH.read_text(encoding="utf-8")
     assert "Disabled in v1. Remove 'not' when a MAESTRO resource exists." in raw

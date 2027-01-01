@@ -1,0 +1,35 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Coverage
+description: >-
+  One row per Phase 1 entry point and sink. Each row records either the threat
+  IDs that cover the map ID or a reason why no threat covers it.
+type: array
+items:
+  type: object
+  additionalProperties: false
+  required:
+    - map_id
+  properties:
+    map_id:
+      type: string
+      pattern: '^(EP|SNK)-[0-9]{2}$'
+      description: Phase 1 entry point or sink ID.
+    threat_ids:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      items:
+        type: string
+        pattern: '^THR-[0-9]{2,}$'
+      description: Threat IDs that cover this map ID.
+    no_threat_reason:
+      type: string
+      minLength: 1
+      description: Why no threat covers this map ID.
+  oneOf:
+    - required: [threat_ids]
+      not:
+        required: [no_threat_reason]
+    - required: [no_threat_reason]
+      not:
+        required: [threat_ids]

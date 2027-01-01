@@ -1,0 +1,54 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Map Problems
+description: >-
+  One row per problem found in the Phase 1 architecture map.
+type: array
+items:
+  type: object
+  additionalProperties: false
+  required:
+    - id
+    - problem
+    - map_ids
+    - code_evidence
+    - suggested_fix
+  properties:
+    id:
+      type: string
+      pattern: '^MP-[0-9]{2,}$'
+      description: Zero-padded, sequential map-problem ID (MP-01, MP-02, ...).
+    problem:
+      type: string
+      minLength: 1
+      description: What is wrong or missing in the map.
+    map_ids:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+        pattern: '^(CMP|TB|EP|DF|SC|SNK)-[0-9]{2}$'
+      description: Affected Phase 1 map IDs; may be empty.
+    code_evidence:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        additionalProperties: false
+        required: [file, lines]
+        properties:
+          file:
+            type: string
+            minLength: 1
+            description: Path relative to the target repository root.
+          lines:
+            type: array
+            minItems: 1
+            maxItems: 2
+            items:
+              type: integer
+              minimum: 1
+            description: Inclusive line anchor [start, end], or [line].
+    suggested_fix:
+      type: string
+      minLength: 1
+      description: Suggested correction to the Phase 1 map.

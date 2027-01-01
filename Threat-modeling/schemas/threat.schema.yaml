@@ -16,7 +16,6 @@ required:
   - labels
   - likelihood
   - impact
-  - overall
   - confidence
   - status
 properties:
@@ -93,6 +92,89 @@ properties:
     description: >-
       Relevant Phase 1 controls. List controls that do not stop the threat too;
       the array may be empty if Phase 1 has no relevant control.
+  unconfirmed_links:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [from, to, reason, code_evidence]
+      properties:
+        from:
+          type: string
+          pattern: '^(CMP|TB|EP|DF|SC|SNK)-[0-9]{2}$'
+          description: First map ID in the proposed directed link.
+        to:
+          type: string
+          pattern: '^(CMP|TB|EP|DF|SC|SNK)-[0-9]{2}$'
+          description: Second map ID in the proposed directed link.
+        reason:
+          type: string
+          minLength: 1
+          description: Why this link is believed to exist but is unconfirmed.
+        code_evidence:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required: [file, lines]
+            properties:
+              file:
+                type: string
+                minLength: 1
+                description: Path relative to the target repository root.
+              lines:
+                type: array
+                minItems: 1
+                maxItems: 2
+                items:
+                  type: integer
+                  minimum: 1
+                description: Inclusive line anchor [start, end], or [line].
+    description: >-
+      Directed links not confirmed by Phase 1. Accepted only when the threat
+      confidence is Low and a map_problems entry names both IDs.
+  also_involves:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, reason, code_evidence]
+      properties:
+        id:
+          type: string
+          pattern: '^(EP|SNK)-[0-9]{2}$'
+          description: Phase 1 entry point or sink ID also involved in this threat.
+        reason:
+          type: string
+          minLength: 1
+          description: Why this entry point or sink is also involved in the threat.
+        code_evidence:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required: [file, lines]
+            properties:
+              file:
+                type: string
+                minLength: 1
+                description: Path relative to the target repository root.
+              lines:
+                type: array
+                minItems: 1
+                maxItems: 2
+                items:
+                  type: integer
+                  minimum: 1
+                description: Inclusive line anchor [start, end], or [line].
+    description: >-
+      Optional EP or SNK IDs also involved in this threat. Accepted only when
+      the referenced EP/SNK's component is in map_path. Counts for coverage.
+      The reviewer must verify each entry.
   labels:
     type: object
     additionalProperties: false

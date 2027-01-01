@@ -1,6 +1,6 @@
 framework: CWE
 version: '5.1'
-status: proposed
+status: final
 source: resources/cwe/original/cwec_latest.xml.zip
 groups:
 - topic: Injection and unsafe processing
@@ -32,14 +32,14 @@ groups:
   - id: CWE-502
     name: Deserialization of Untrusted Data
     reason: Unsafe pickle, YAML, or other deserialization of requests, files, or agent state.
-  - id: CWE-113
-    name: Improper Neutralization of CRLF Sequences in HTTP Headers
-    reason: HTTP response splitting or header injection via user- or model-controlled headers.
 - topic: Web request, file, and redirect handling
   weaknesses:
   - id: CWE-918
     name: Server-Side Request Forgery
     reason: SSRF from user URLs, webhooks, or agent tool fetches to internal services.
+  - id: CWE-441
+    name: Unintended Proxy or Intermediary
+    reason: Confused-deputy or unintended proxy behavior where the app or agent relays requests with its own identity or privileges.
   - id: CWE-22
     name: Improper Limitation of a Pathname to a Restricted Directory
     reason: Path traversal in file reads, uploads, downloads, or agent file tools.
@@ -51,21 +51,27 @@ groups:
     reason: Open redirect after login, OAuth, or link handling.
 - topic: Authentication, session, and access control
   weaknesses:
-  - id: CWE-287
-    name: Improper Authentication
-    reason: Weak or missing authentication in web APIs, admin routes, and agent endpoints.
   - id: CWE-306
     name: Missing Authentication for Critical Functionality
     reason: Critical endpoints or agent actions exposed without authentication.
+  - id: CWE-307
+    name: Improper Restriction of Excessive Authentication Attempts
+    reason: Unlimited login, OTP, or API-key attempts enabling brute-force authentication.
   - id: CWE-798
     name: Use of Hard-coded Credentials
     reason: Embedded passwords, API keys, or tokens in Python code or configuration.
+  - id: CWE-256
+    name: Plaintext Storage of a Password
+    reason: Passwords stored without hashing in databases, files, or configuration.
+  - id: CWE-916
+    name: Use of Password Hash With Insufficient Computational Effort
+    reason: Fast password hashes that enable offline password cracking.
+  - id: CWE-250
+    name: Execution with Unnecessary Privileges
+    reason: Running web workers, subprocesses, or agent tools with more OS privileges than needed.
   - id: CWE-352
     name: Cross-Site Request Forgery
     reason: State-changing browser requests without CSRF protection.
-  - id: CWE-384
-    name: Session Fixation
-    reason: Session IDs not rotated after login or privilege change.
   - id: CWE-1004
     name: Sensitive Cookie Without 'HttpOnly' Flag
     reason: Session cookies readable by XSS in browser-based apps.
@@ -84,9 +90,6 @@ groups:
   - id: CWE-915
     name: Improperly Controlled Modification of Dynamically-Determined Object Attributes
     reason: Mass assignment through request JSON or agent-provided attributes.
-  - id: CWE-916
-    name: Use of Password Hash With Insufficient Computational Effort
-    reason: Fast password hashes that enable offline password cracking.
 - topic: Cryptography, secrets, and data exposure
   weaknesses:
   - id: CWE-319
@@ -101,9 +104,9 @@ groups:
   - id: CWE-328
     name: Use of Weak Hash
     reason: Weak hashes used for integrity, signatures, or security decisions.
-  - id: CWE-330
-    name: Use of Insufficiently Random Values
-    reason: Predictable tokens, reset codes, session IDs, or agent nonces.
+  - id: CWE-338
+    name: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)
+    reason: Weak PRNG use for tokens, reset codes, session IDs, or agent nonces.
   - id: CWE-347
     name: Improper Verification of Cryptographic Signature
     reason: Missing or incorrect JWT, webhook, or signed-message verification.
@@ -121,15 +124,13 @@ groups:
   - id: CWE-1426
     name: Improper Validation of Generative AI Output
     reason: Model output passed to tools, templates, or code without validation.
+    note: use only if nothing more specific fits
   - id: CWE-1434
     name: Insecure Setting of Generative AI/ML Model Inference Parameters
     reason: Unsafe model inference settings that increase erroneous or risky outputs.
   - id: CWE-201
     name: Insertion of Sensitive Information Into Sent Data
     reason: Secrets or personal data included in prompts sent to external models or tools.
-  - id: CWE-400
-    name: Uncontrolled Resource Consumption
-    reason: Unbounded loops, requests, or model/tool calls exhausting resources.
   - id: CWE-770
     name: Allocation of Resources Without Limits or Throttling
     reason: No limits on tokens, tool calls, uploads, or per-user resource usage.

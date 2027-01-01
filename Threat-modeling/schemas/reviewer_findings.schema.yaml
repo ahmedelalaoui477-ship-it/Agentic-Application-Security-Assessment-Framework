@@ -1,0 +1,55 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Reviewer Findings
+description: Findings produced by an independent reviewer.
+type: array
+items:
+  type: object
+  additionalProperties: false
+  required:
+    - id
+    - type
+    - problem
+    - suggested_fix
+  properties:
+    id:
+      type: string
+      pattern: '^RV-[0-9]{2,}$'
+    type:
+      type: string
+      enum: [missed, forgotten, ungrounded, wrong]
+    threat_id:
+      type: string
+      pattern: '^THR-[0-9]{2,}$'
+      description: Threat ID this finding applies to, when applicable.
+    problem:
+      type: string
+      minLength: 1
+    evidence:
+      type: object
+      additionalProperties: false
+      required: [file, lines]
+      properties:
+        file:
+          type: string
+          minLength: 1
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 2
+          items:
+            type: integer
+            minimum: 1
+    searched:
+      type: string
+      minLength: 1
+      description: What was searched when no code evidence is available.
+    suggested_fix:
+      type: string
+      minLength: 1
+  oneOf:
+    - required: [evidence]
+      not:
+        required: [searched]
+    - required: [searched]
+      not:
+        required: [evidence]

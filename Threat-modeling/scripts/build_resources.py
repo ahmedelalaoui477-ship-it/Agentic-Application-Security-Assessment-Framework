@@ -56,6 +56,7 @@ class Entry:
     name: str
     summary: str | None = None
     kind: str | None = None
+    note: str | None = None
 
 
 @dataclass
@@ -65,9 +66,14 @@ class FrameworkOutput:
     label_key: str
     entries: list[Entry]
     cards_title: str | None
+    card_entries: list[Entry] | None = None
     full: dict[str, tuple[str, str]] = field(default_factory=dict)
     mapping_check: str | None = None
     warnings: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if self.card_entries is None and self.cards_title is not None:
+            self.card_entries = self.entries
 
 
 def normalize_space(text: str) -> str:
@@ -208,6 +214,7 @@ def build_cwe() -> FrameworkOutput:
                     f"found {len(xml_members)}"
                 )
             xml_bytes = zipped.read(xml_members[0])
+            xml_member = xml_members[0]
     except zipfile.BadZipFile as exc:
         raise BuildError(f"CWE: invalid zip archive: {source_label(archive)}") from exc
 
@@ -221,12 +228,17 @@ def build_cwe() -> FrameworkOutput:
 
     if local_name(root) != "Weakness_Catalog":
         raise BuildError("CWE: XML root is not Weakness_Catalog")
+    if root.tag.startswith("{"):
+        namespace = root.tag[1:].split("}", 1)[0]
+        ElementTree.register_namespace("", namespace)
+    ElementTree.register_namespace("html", "http://www.w3.org/1999/xhtml")
     weaknesses_nodes = [child for child in root if local_name(child) == "Weaknesses"]
     if len(weaknesses_nodes) != 1:
         raise BuildError("CWE: expected exactly one Weaknesses section")
 
     rows: list[tuple[int, Entry]] = []
     seen: set[int] = set()
+    nodes_by_id: dict[str, ElementTree.Element] = {}
     for node in weaknesses_nodes[0]:
         if local_name(node) != "Weakness":
             continue
@@ -238,17 +250,103 @@ def build_cwe() -> FrameworkOutput:
         if numeric in seen:
             raise BuildError(f"CWE: duplicate weakness ID: CWE-{raw_id}")
         seen.add(numeric)
+        nodes_by_id[raw_id] = node
         rows.append((numeric, Entry(f"CWE-{raw_id}", normalize_space(name))))
 
     if not rows:
         raise BuildError("CWE: no weaknesses found")
     rows.sort(key=lambda item: item[0])
+
+    shortlist_path = require_source(RESOURCES / "cwe" / "shortlist.yaml")
+    try:
+        shortlist = yaml.safe_load(read_text(shortlist_path))
+    except yaml.YAMLError as exc:
+        raise BuildError("CWE: shortlist.yaml is not valid YAML") from exc
+    if not isinstance(shortlist, dict) or not isinstance(shortlist.get("groups"), list):
+        raise BuildError("CWE: shortlist.yaml has no groups list")
+
+    def mapping_usage(node: ElementTree.Element, cwe_id: str) -> str:
+        notes = [item for item in node.iter() if local_name(item) == "Mapping_Notes"]
+        if len(notes) != 1:
+            raise BuildError(f"CWE: {cwe_id} has {len(notes)} Mapping_Notes entries")
+        usages = [item for item in notes[0].iter() if local_name(item) == "Usage"]
+        if len(usages) != 1:
+            raise BuildError(f"CWE: {cwe_id} has {len(usages)} Mapping_Notes Usage entries")
+        usage = normalize_space(usages[0].text or "")
+        if not usage:
+            raise BuildError(f"CWE: {cwe_id} has an empty Mapping_Notes Usage")
+        return usage
+
+    card_entries: list[Entry] = []
+    full: dict[str, tuple[str, str]] = {}
+    shortlist_seen: set[str] = set()
+    flagged: list[tuple[str, str]] = []
+    for group in shortlist["groups"]:
+        if not isinstance(group, dict):
+            raise BuildError("CWE: shortlist group is not a mapping")
+        topic = group.get("topic")
+        items = group.get("weaknesses")
+        if not isinstance(topic, str) or not topic.strip() or not isinstance(items, list) or not items:
+            raise BuildError("CWE: shortlist group needs a topic and weaknesses")
+        for item in items:
+            if not isinstance(item, dict):
+                raise BuildError("CWE: shortlist entry is not a mapping")
+            cwe_id = item.get("id")
+            name = item.get("name")
+            reason = item.get("reason")
+            note = item.get("note")
+            if not isinstance(cwe_id, str) or not re.fullmatch(r"CWE-\d+", cwe_id):
+                raise BuildError(f"CWE: invalid shortlist ID: {cwe_id!r}")
+            if not isinstance(name, str) or not name.strip():
+                raise BuildError(f"CWE: missing name for {cwe_id}")
+            if not isinstance(reason, str) or not reason.strip():
+                raise BuildError(f"CWE: missing reason for {cwe_id}")
+            if note is not None and (not isinstance(note, str) or not note.strip()):
+                raise BuildError(f"CWE: invalid note for {cwe_id}")
+            if cwe_id in shortlist_seen:
+                raise BuildError(f"CWE: duplicate shortlist ID: {cwe_id}")
+            shortlist_seen.add(cwe_id)
+
+            raw_id = cwe_id.removeprefix("CWE-")
+            node = nodes_by_id.get(raw_id)
+            if node is None:
+                raise BuildError(f"CWE: {cwe_id} is not a Weakness entry")
+            xml_name = normalize_space(node.get("Name") or "")
+            if normalize_space(name) != xml_name:
+                raise BuildError(f"CWE: shortlist name mismatch for {cwe_id}")
+            if node.get("Status") == "Deprecated":
+                raise BuildError(f"CWE: {cwe_id} is deprecated")
+
+            descriptions = [child for child in node if local_name(child) == "Description"]
+            if len(descriptions) != 1:
+                raise BuildError(f"CWE: {cwe_id} has {len(descriptions)} Description elements")
+            description = normalize_space("".join(descriptions[0].itertext()))
+            if not description:
+                raise BuildError(f"CWE: {cwe_id} has an empty Description")
+
+            usage = mapping_usage(node, cwe_id)
+            if usage in {"Discouraged", "Prohibited"}:
+                flagged.append((cwe_id, usage))
+
+            card_entries.append(
+                Entry(cwe_id, xml_name, first_sentence(description), note=note)
+            )
+            xml_fragment = ElementTree.tostring(node, encoding="unicode").strip()
+            body = f"# {cwe_id}: {xml_name}\n\n```xml\n{xml_fragment}\n```\n"
+            full[cwe_id] = (f"{source_label(archive)} ({xml_member})", body)
+
+    warnings = [
+        f"cwe: {cwe_id} has mapping usage {usage}" for cwe_id, usage in flagged
+    ]
     return FrameworkOutput(
         directory="cwe",
         framework_label="CWE",
         label_key="cwe",
         entries=[entry for _, entry in rows],
-        cards_title=None,
+        cards_title="CWE shortlist",
+        card_entries=card_entries,
+        full=full,
+        warnings=warnings,
     )
 
 
@@ -527,6 +625,18 @@ def validate_outputs(outputs: list[FrameworkOutput]) -> None:
                     f"{output.directory}: {entry.id!r} does not match schema pattern "
                     f"{schema_pattern!r}"
                 )
+        if output.cards_title is not None:
+            card_entries = output.card_entries or []
+            known_ids = {entry.id for entry in output.entries}
+            card_ids = [entry.id for entry in card_entries]
+            if not card_entries:
+                raise BuildError(f"{output.directory}: cards configured but no card entries")
+            if len(card_ids) != len(set(card_ids)):
+                raise BuildError(f"{output.directory}: duplicate card IDs")
+            if not set(card_ids) <= known_ids:
+                raise BuildError(f"{output.directory}: card ID not present in ids.yaml")
+            if any(entry.summary is None for entry in card_entries):
+                raise BuildError(f"{output.directory}: card entry has no summary")
 
     atlas = next(output for output in outputs if output.directory == "atlas")
     tactics = [entry for entry in atlas.entries if entry.kind == "tactic"]
@@ -555,19 +665,17 @@ def ids_document(output: FrameworkOutput) -> dict[str, Any]:
 def render_cards(output: FrameworkOutput) -> str:
     if output.cards_title is None:
         raise BuildError(f"{output.directory}: no card title configured")
+    card_entries = output.card_entries or []
+    if not card_entries:
+        raise BuildError(f"{output.directory}: no card entries configured")
     lines = [f"# {output.cards_title} cards", ""]
-    for entry in output.entries:
+    for entry in card_entries:
         if entry.summary is None:
             raise BuildError(f"{output.directory}: no summary extracted for {entry.id}")
         kind = f" ({entry.kind})" if entry.kind else ""
-        lines.extend(
-            [
-                f"## {entry.id} — {entry.name}{kind}",
-                "",
-                entry.summary,
-                "",
-            ]
-        )
+        lines.extend([f"## {entry.id} — {entry.name}{kind}", "", entry.summary, ""])
+        if entry.note is not None:
+            lines.extend([f"**Note:** {entry.note}", ""])
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -594,15 +702,16 @@ def write_outputs(outputs: list[FrameworkOutput]) -> None:
             if full_dir.exists():
                 shutil.rmtree(full_dir)
         else:
+            card_entries = output.card_entries or []
             cards_path.write_text(render_cards(output), encoding="utf-8")
             if full_dir.exists():
                 shutil.rmtree(full_dir)
             full_dir.mkdir(parents=True)
-            if set(output.full) != {entry.id for entry in output.entries}:
+            if set(output.full) != {entry.id for entry in card_entries}:
                 raise BuildError(
-                    f"{output.directory}: cards/IDs and full-entry set do not match"
+                    f"{output.directory}: cards and full-entry set do not match"
                 )
-            for entry in output.entries:
+            for entry in card_entries:
                 assert_safe_id(entry.id)
                 source, body = output.full[entry.id]
                 (full_dir / f"{entry.id}.md").write_text(

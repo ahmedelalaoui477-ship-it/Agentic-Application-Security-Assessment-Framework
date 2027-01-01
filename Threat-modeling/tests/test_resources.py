@@ -111,8 +111,127 @@ def test_cwe_ids_match_zip_contents(ids_by_framework) -> None:
         entry["id"]: entry["name"] for entry in ids_by_framework["cwe"]
     }
     assert actual == expected
-    assert not (RESOURCES / "cwe" / "cards.md").exists()
-    assert not (RESOURCES / "cwe" / "full").exists()
+
+
+def cwe_xml_root() -> ElementTree.Element:
+    archive = RESOURCES / "cwe" / "original" / "cwec_latest.xml.zip"
+    with zipfile.ZipFile(archive) as zipped:
+        xml_name = [name for name in zipped.namelist() if name.endswith(".xml")][0]
+        return ElementTree.fromstring(zipped.read(xml_name))
+
+
+def cwe_xml_nodes() -> dict[str, ElementTree.Element]:
+    local = lambda element: element.tag.rsplit("}", 1)[-1]
+    return {
+        f"CWE-{node.get('ID')}": node
+        for node in cwe_xml_root().iter()
+        if local(node) == "Weakness"
+    }
+
+
+def shortlist_ids() -> list[str]:
+    data = yaml.safe_load((RESOURCES / "cwe" / "shortlist.yaml").read_text(encoding="utf-8"))
+    return [
+        item["id"]
+        for group in data["groups"]
+        for item in group["weaknesses"]
+    ]
+
+
+def test_cwe_shortlist_is_final_and_complete() -> None:
+    assert not (RESOURCES / "cwe" / "shortlist_proposed.yaml").exists()
+    data = yaml.safe_load((RESOURCES / "cwe" / "shortlist.yaml").read_text(encoding="utf-8"))
+    assert data["status"] == "final"
+    assert len(data["groups"]) == 5
+    ids = shortlist_ids()
+    assert len(ids) == 42
+    assert len(set(ids)) == 42
+    assert {"CWE-287", "CWE-400", "CWE-113", "CWE-384"}.isdisjoint(ids)
+    assert {"CWE-250", "CWE-441", "CWE-256", "CWE-307"} <= set(ids)
+    assert "CWE-338" in ids
+    assert "CWE-330" not in ids
+    nodes = cwe_xml_nodes()
+    for group in data["groups"]:
+        for item in group["weaknesses"]:
+            node = nodes[item["id"]]
+            assert item["name"] == normalize_space(node.get("Name", ""))
+            assert node.get("Status") != "Deprecated"
+            assert local_name(node) == "Weakness"
+            assert isinstance(item["reason"], str) and item["reason"].strip()
+
+
+def local_name(element: ElementTree.Element) -> str:
+    return element.tag.rsplit("}", 1)[-1]
+
+
+def mapping_usage(node: ElementTree.Element) -> str:
+    notes = [item for item in node.iter() if local_name(item) == "Mapping_Notes"]
+    assert len(notes) == 1
+    usages = [item for item in notes[0].iter() if local_name(item) == "Usage"]
+    assert len(usages) == 1
+    return normalize_space(usages[0].text or "")
+
+
+def test_cwe_shortlist_mapping_usage_flags() -> None:
+    nodes = cwe_xml_nodes()
+    flagged = []
+    for entry_id in shortlist_ids():
+        usage = mapping_usage(nodes[entry_id])
+        if usage in {"Discouraged", "Prohibited"}:
+            flagged.append((entry_id, usage))
+    assert flagged == [("CWE-1426", "Discouraged")]
+    assert mapping_usage(nodes["CWE-338"]) == "Allowed"
+
+
+def test_cwe_1426_card_has_required_note() -> None:
+    text = (RESOURCES / "cwe" / "cards.md").read_text(encoding="utf-8")
+    section = text.split("## CWE-1426 — ", 1)[1].split("\n## ", 1)[0]
+    assert "use only if nothing more specific fits" in section
+    assert "**Note:** use only if nothing more specific fits" in section
+
+
+def test_cwe_cards_and_full_use_shortlist_only(ids_by_framework) -> None:
+    shortlist = shortlist_ids()
+    all_ids = {entry["id"] for entry in ids_by_framework["cwe"]}
+    assert set(shortlist) <= all_ids
+    assert len(all_ids) == EXPECTED_COUNTS["cwe"]
+    assert card_ids("cwe") == shortlist
+    full_dir = RESOURCES / "cwe" / "full"
+    assert {path.stem for path in full_dir.glob("*.md")} == set(shortlist)
+    assert len(list(full_dir.glob("*.md"))) == 42
+
+
+def test_cwe_full_text_comes_from_xml() -> None:
+    nodes = cwe_xml_nodes()
+    for entry_id in shortlist_ids():
+        header, body = split_full_file(
+            RESOURCES / "cwe" / "full" / f"{entry_id}.md"
+        )
+        assert header.startswith("Source: resources/cwe/original/cwec_latest.xml.zip")
+        match = re.search(r"```xml\n(.*)\n```", body, re.DOTALL)
+        assert match, f"missing XML fragment in {entry_id}"
+        fragment = ElementTree.fromstring(match.group(1))
+        original = nodes[entry_id]
+        assert local_name(fragment) == "Weakness"
+        assert fragment.get("ID") == original.get("ID")
+        assert fragment.get("Name") == original.get("Name")
+        assert fragment.get("Status") == original.get("Status")
+        original_description = normalize_space(
+            " ".join(
+                "".join(element.itertext())
+                for element in original
+                if local_name(element) == "Description"
+            )
+        )
+        fragment_description = normalize_space(
+            " ".join(
+                "".join(element.itertext())
+                for element in fragment
+                if local_name(element) == "Description"
+            )
+        )
+        assert fragment_description == original_description
+        assert mapping_usage(fragment) == mapping_usage(original)
 
 
 @pytest.mark.parametrize("framework", CARD_FRAMEWORKS)

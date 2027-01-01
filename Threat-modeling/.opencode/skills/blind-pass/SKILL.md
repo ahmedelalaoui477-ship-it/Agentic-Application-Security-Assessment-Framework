@@ -1,0 +1,1 @@
+../../../skills/blind-pass/SKILL.md
