@@ -6,24 +6,22 @@ temperature: 0.1
 permission:
   read:
     "*": deny
-    "/home/kali/Threat-modeling/**": allow
+    "/home/kali/Security-assessment/Threat-modeling/**": allow
     "**": allow
   glob:
     "*": deny
-    "/home/kali/Threat-modeling/**": allow
+    "/home/kali/Security-assessment/Threat-modeling/**": allow
     "**": allow
   grep:
     "*": deny
-    "/home/kali/Threat-modeling/**": allow
+    "/home/kali/Security-assessment/Threat-modeling/**": allow
     "**": allow
   list:
     "*": deny
-    "/home/kali/Threat-modeling/**": allow
+    "/home/kali/Security-assessment/Threat-modeling/**": allow
     "**": allow
   edit:
     "*": deny
-    "/home/kali/Threat-modeling/runs/dvla-trial/**": allow
-    "runs/dvla-trial/**": allow
   bash:
     "*": deny
   webfetch: deny

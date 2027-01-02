@@ -1248,7 +1248,12 @@ def test_trial_runs_one_chunk_analyst_then_check_and_sanitizes_repo(
 
 def test_opencode_analyst_agent_restrictions() -> None:
     text = (ROOT / "agents" / "analyst.md").read_text(encoding="utf-8")
-    assert '"runs/dvla-trial/**": allow' in text
+    parts = text.split("---")
+    assert len(parts) >= 3
+    frontmatter = yaml.safe_load(parts[1])
+    permission = frontmatter["permission"]
+    edit_allowed = [p for p, a in permission.get("edit", {}).items() if a == "allow"]
+    assert edit_allowed == [], f"analyst edit allow rules must be empty: {edit_allowed}"
     assert '"ground-rules": allow' in text
     assert '"stride": allow' in text
     assert "webfetch: deny" in text
